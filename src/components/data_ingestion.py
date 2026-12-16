@@ -5,6 +5,7 @@ from dataclasses import dataclass
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
+from src.components.data_transformation import DataTransformation
 from src.exception import CustomException
 from src.logger import logging
 
@@ -24,6 +25,14 @@ class DataIngestion:
         logging.info("Entered the data ingestion method or component")
         try:
             df = pd.read_csv("notebooks/data/students_performance.csv")
+
+            df.columns = (
+                df.columns.str.strip()
+                .str.lower()
+                .str.replace(r"[\s/]+", "_", regex=True)
+            )
+
+            logging.info(f"Dataset columns: {df.columns.tolist()}")
             logging.info("Read the DataSet as DataFrame.")
 
             os.makedirs(
@@ -61,11 +70,31 @@ class DataIngestion:
 if __name__ == "__main__":
     print("Executing Data Ingestion component")
 
+    print("Current working directory:", os.getcwd())
+
+    dataset_path = "notebooks/data/students_performance.csv"
+
+    print("Dataset exists:", os.path.exists(dataset_path))
+
+    # Step 1: Data Ingestion
     obj = DataIngestion()
 
-    print("Current working directory:", os.getcwd())
-    print("Dataset exists:", os.path.exists("notebooks/data/students_performance.csv"))
+    train_data, test_data = obj.initiate_ingest_data()
 
-    result = obj.initiate_ingest_data()
+    print("Data Ingestion completed.")
 
-    print("Generated files:", result)
+    # Step 2: Data Transformation
+    data_transformation = DataTransformation()
+
+    train_arr, test_arr, preprocessor_path = (
+        data_transformation.initiate_data_transformation(
+            train_data,
+            test_data,
+        )
+    )
+
+    print("Data Transformation completed.")
+
+    print("Training array shape:", train_arr.shape)
+    print("Testing array shape:", test_arr.shape)
+    print("Preprocessor saved at:", preprocessor_path)
