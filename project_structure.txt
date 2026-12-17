@@ -1,0 +1,48 @@
+.
+├── README.md
+├── logs
+│   ├── 12_09_2026_16_16_25.log
+│   │   └── 12_09_2026_16_16_25.log
+│   ├── 12_09_2026_17_59_47.log
+│   │   └── 12_09_2026_17_59_47.log
+│   ├── 12_16_2026_10_57_09.log
+│   ├── 12_17_2026_15_15_24.log
+│   ├── 12_17_2026_15_16_54.log
+│   └── 12_17_2026_15_17_48.log
+├── mlproject.egg-info
+│   ├── PKG-INFO
+│   ├── SOURCES.txt
+│   ├── dependency_links.txt
+│   ├── requires.txt
+│   └── top_level.txt
+├── notebooks
+│   └── data
+│       ├── 1_eda.ipynb
+│       ├── 2_model_training.ipynb
+│       ├── catboost_info
+│       │   ├── catboost_training.json
+│       │   ├── learn
+│       │   │   └── events.out.tfevents
+│       │   ├── learn_error.tsv
+│       │   ├── time_left.tsv
+│       │   └── tmp
+│       └── students_performance.csv
+├── project_structure.txt
+├── requirements.txt
+├── setup.py
+└── src
+    ├── __init__.py
+    ├── components
+    │   ├── __init__.py
+    │   ├── data_ingestion.py
+    │   ├── data_transformation.py
+    │   └── model_trainer.py
+    ├── exception.py
+    ├── logger.py
+    ├── pipelines
+    │   ├── __init__.py
+    │   ├── predict_pipeline.py
+    │   └── train_pipeline.py
+    └── utils.py
+
+13 directories, 33 files

@@ -8,6 +8,7 @@ from sklearn.model_selection import train_test_split
 from src.components.data_transformation import DataTransformation
 from src.exception import CustomException
 from src.logger import logging
+from src.components.model_trainer import ModelTrainer
 
 
 @dataclass
@@ -22,7 +23,7 @@ class DataIngestion:
         self.ingestion_config = DataIngestionConfig()
 
     def initiate_ingest_data(self):
-        logging.info("Entered the data ingestion method or component")
+        logging.info("Entered the data ingestion method or component.")
         try:
             df = pd.read_csv("notebooks/data/students_performance.csv")
 
@@ -44,7 +45,7 @@ class DataIngestion:
                 index=False,
             )
 
-            logging.info("Train Test Split initiated")
+            logging.info("Train Test Split initiated.")
 
             train_set, test_set = train_test_split(df, test_size=0.2, random_state=42)
 
@@ -92,9 +93,18 @@ if __name__ == "__main__":
             test_data,
         )
     )
-
     print("Data Transformation completed.")
 
     print("Training array shape:", train_arr.shape)
     print("Testing array shape:", test_arr.shape)
     print("Preprocessor saved at:", preprocessor_path)
+
+    # Step 3: Model Training
+    modeltrainer = ModelTrainer()
+    r2_score = modeltrainer.initiate_model_trainer(
+        train_arr, 
+        test_arr,
+    )
+    print("Model Training completed.")
+    print(f"Best model R2 score: {r2_score}")
+
